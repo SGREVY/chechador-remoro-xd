@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checador externo | Custom System</title>
+<style>
+:root{--navy:#0b1f3f;--bar:#1c2f3d;--red:#e30613;--bg:#f3f6f9;--line:#dde3ea;--mut:#5b6573}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy)}
+header{background:var(--bar);color:#fff;padding:20px;font-weight:800;font-size:22px;letter-spacing:2px;position:sticky;top:0;z-index:2}
+header span{color:var(--red)}
+.wrap{display:flex;min-height:calc(100vh - 70px)}
+nav{width:300px;background:var(--bar);color:#fff;flex:none;font-family:Roboto,"Segoe UI",sans-serif}
+.user{position:relative;height:160px;padding:12px 15px;background:linear-gradient(140deg,transparent 72%,#d6d63a 72% 76%,#2b6f8a 76% 80%,#c9cf45 80% 86%,transparent 86%),linear-gradient(35deg,#2e86a8 45%,#4fa3bd 45% 70%,#1d6f93 70%)}
+#foto{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e8eef2;color:var(--navy);font-weight:700;margin-bottom:12px}
+.user p{font-size:15px}.user small{color:#fff}
+.user i{position:absolute;right:22px;bottom:24px;width:9px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.titmenu{background:#eee;color:#333;font-size:12px;font-weight:700;padding:10px 16px}
+#menu{list-style:none}
+#menu li{display:flex;align-items:center;gap:18px;height:54px;padding:0 16px;font-size:14px;font-weight:700}
+#menu svg{width:22px;height:22px;fill:#aaa}
+#menu .on svg{fill:#c2405a}
+#menu em{margin-left:auto;font-style:normal;font-size:22px;color:#777}
+nav footer{background:#fff;color:#666;font-size:12px;padding:15px;line-height:1.8}
+nav footer a{display:block;font-weight:700}.a1{color:#159b8a}.a2{color:#e0b000}nav footer b{color:var(--red)}nav footer .v{color:#333}
+main{flex:1;padding:28px 16px;max-width:640px;margin:auto}
+.center{text-align:center}
+h1{font-size:22px}
+h1:after{content:"";display:block;width:40px;height:3px;background:var(--red);margin:6px auto}
+#hora{font-size:30px;font-weight:700}
+#fecha{color:var(--mut)}
+.avatar{width:100px;height:100px;border-radius:50%;border:3px solid var(--red);background:var(--navy);color:#fff;display:grid;place-items:center;font-size:30px;margin:18px auto 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px;box-shadow:0 2px 8px #0b1f3f12}
+label{display:block;font-weight:600;margin-bottom:8px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:6px}
+small{color:var(--mut)}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--navy);color:#fff;border-radius:20px;padding:6px 12px;margin:0 6px 8px 0;font-weight:600;font-size:14px}
+.chip button{background:var(--red);color:#fff;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.list{max-height:180px;overflow:auto}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px;font:inherit;cursor:pointer}
+.list button:hover{background:var(--bg)}
+.btn{width:100%;padding:12px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.out{background:#fff;color:var(--navy)}
+.btn.go{background:var(--red);border-color:var(--red);margin-top:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+#msg{margin-top:12px;font-weight:600;color:#14743b}
+.reg{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+#login{position:fixed;inset:0;z-index:5;background:var(--bg);display:grid;place-items:center;padding:16px}
+#login[hidden]{display:none}
+#login .card{width:min(380px,100%)}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);font:inherit;margin-bottom:12px}
+header button{float:right;background:none;border:1px solid #fff;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer}
+.fila{display:flex;gap:12px;align-items:center;border-left:5px solid var(--red)}
+.fila div{flex:1}
+.fila input{width:20px;height:20px;margin:0;flex:none}
+.fila .btn{width:auto}
+.hecho{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;text-align:left;border-left:5px solid var(--red)}
+#hamb{display:none}
+@media(max-width:760px){
+header{height:64px;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:1px}
+header #hamb{display:block;border:0;font-size:24px}
+header #salir{margin-left:auto;font-size:12px;letter-spacing:0}
+nav{position:fixed;top:64px;bottom:0;left:0;width:min(300px,85vw);overflow-y:auto;z-index:3;transform:translateX(-100%);visibility:hidden;transition:.25s}
+nav.abierto{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0007}
+main{min-width:0;padding:20px 12px}
+.fila{flex-wrap:wrap}
+.fila .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="login"><div class="card"><label for="usuario">Iniciar sesión (demostración)</label>
+<select id="usuario"></select><button class="btn" id="entrar">Entrar</button></div></div>
+<header><button id="hamb" aria-label="Abrir menú">☰</button><span>ϟ</span> CUSTOM SYSTEM <button id="salir">Cerrar sesión</button></header>
+<div class="wrap">
+<nav>
+  <div class="user"><span id="foto"></span><p id="uNombre"></p><small id="uCorreo"></small><i></i></div>
+  <p class="titmenu">MENÚ DE NAVEGACIÓN</p>
+  <ul id="menu"></ul>
+  <footer><a class="a1">Ir a página web Custom &amp; Co.</a><a class="a2">Ir a ERP Evidence.</a>© 2025 <b>Administrador Custom System</b>.<br><b class="v">Versión:</b> 1.0.1</footer>
+</nav>
+<main>
+  <div class="center">
+    <h1 id="h1">ENTRADA REMOTA</h1>
+    <div id="hora"></div><div id="fecha"></div>
+    <div class="avatar"></div>
+    <b id="nombre"></b>
+  </div>
+  <div id="vEntrada">
+  <div class="card"><label for="buscar" id="titulo"></label>
+    <div id="chips"></div>
+    <input id="buscar" placeholder="Buscar empleado..." autocomplete="off">
+    <div class="list" id="empleados"></div>
+    <small id="nota">Registrarás únicamente tu entrada. Tu salida estará disponible en tu propia sesión.</small>
+  </div>
+  <div class="card"><label for="proyecto">Proyecto</label>
+    <input id="proyecto" placeholder="Seleccionar proyecto..." autocomplete="off">
+    <div class="list" id="proyectos" hidden></div>
+  </div>
+  <div class="card"><label for="ubic">Ubicación</label>
+    <input id="ubic" placeholder="Describe la ubicación del proyecto...">
+    <small>Se guardará junto con las actividades del registro.</small>
+  </div>
+  <div class="card"><label>Actividad</label>
+    <div id="acts"></div>
+    <button class="btn" id="add">+ Agregar actividad</button>
+  </div>
+  <div class="card center">
+    <button class="btn out" id="gps">📍 Obtener ubicación</button>
+    <small id="coords">Ubicación pendiente</small>
+  </div>
+  <button class="btn go" id="registrar" disabled>ϟ Registrar entrada</button>
+  </div>
+  <div id="msg" role="status" class="center"></div>
+  <div id="vSalida" hidden>
+    <div id="abiertos"></div>
+    <button class="btn go" id="salSel">Registrar salida de seleccionados</button>
+    <button class="btn" id="salTodos" style="margin-top:8px">Registrar salida de todos</button>
+  </div>
+  <div id="vFin" class="center" hidden>
+    <div style="font-size:72px;margin-top:16px" aria-hidden="true">👷</div>
+    <h2 id="finTitulo"></h2>
+    <p id="finTexto"></p>
+    <div id="finLista"></div>
+  </div>
+  <div class="card" id="demo"><label>Registros (demostración)</label>
+    <div id="historial"></div>
+    <button class="btn out" id="reset">Borrar registros de prueba</button>
+  </div>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+// Quiénes pueden registrar a un equipo (agrega o quita nombres)
+const LIDERES=["Jesús Faruk Ceniceros López"];
+const EMP=["Jesús Faruk Ceniceros López","Abraham Esquivel Rodriguez","Alejandro Reyes Villegas","Alejandro Rafael Esquivel Azpilcueta","Alicia Guadalupe Cervantes Barrientos","Jesus Gerardo Esquivel Melo","Jesús Michel Hernández Castañón"];
+const PRO=["#01 - CUSTOM & CO.","#2022061 - Unidad evaluadora"];
+// Ubicación que se carga al elegir cada proyecto
+const UBICACIONES={"#01 - CUSTOM & CO.":"Gómez Palacio, Durango"};
+let yo="", lider=false, sel=[], pos=null, regs=[];
+// Los registros viven solo en el arreglo regs: se borran al recargar o cerrar la página
+try{localStorage.removeItem("checador")}catch(e){}
+
+function el(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+
+function reloj(){
+  const d=new Date();
+  $("hora").textContent=d.toLocaleTimeString("es-MX",{hour12:false});
+  $("fecha").textContent=d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+function colaboradores(){
+  $("chips").replaceChildren(...sel.map(n=>{
+    const c=el("span",n,"chip"), x=el("button","x");
+    x.onclick=()=>{sel=sel.filter(s=>s!==n);colaboradores()};
+    if(lider)c.append(x);
+    return c;
+  }));
+  const q=$("buscar").value.toLowerCase();
+  $("empleados").replaceChildren(...EMP.filter(n=>!sel.includes(n)&&n.toLowerCase().includes(q)).map(n=>{
+    const b=el("button",n);
+    b.onclick=()=>{sel.push(n);$("buscar").value="";colaboradores()};
+    return b;
+  }));
+  $("buscar").hidden=$("empleados").hidden=!lider;
+  $("nota").hidden=lider;
+  $("titulo").textContent=lider?"Colaboradores":"Mi asistencia";
+  validar();
+}
+function proyectos(){
+  $("proyectos").hidden=false;
+  const q=PRO.includes($("proyecto").value)?"":$("proyecto").value.toLowerCase();
+  $("proyectos").replaceChildren(...PRO.filter(p=>p.toLowerCase().includes(q)).map(p=>{
+    const b=el("button",p);
+    b.onclick=()=>{$("proyecto").value=p;$("ubic").value=UBICACIONES[p]||"";$("proyectos").hidden=true;validar()};
+    return b;
+  }));
+}
+function actividad(){
+  if($("acts").children.length>=5)return;
+  const i=el("input","");
+  i.placeholder="Actividad #"+($("acts").children.length+1);
+  i.oninput=validar;$("acts").append(i);
+  if($("acts").children.length===5){$("add").disabled=true;$("add").textContent="Máximo 5 actividades"}
+}
+const actividades=()=>[...$("acts").children].map(i=>i.value.trim()).filter(Boolean);
+function validar(){
+  $("registrar").disabled=!(sel.length&&PRO.includes($("proyecto").value)&&$("ubic").value.trim()&&actividades().length&&pos);
+}
+const misAbiertos=()=>regs.filter(r=>!r.salida&&(lider||r.nombre===yo));
+function vista(salida){
+  $("vEntrada").hidden=salida;$("vSalida").hidden=!salida;
+  $("h1").textContent=salida?"SALIDA REMOTA":"ENTRADA REMOTA";
+  $("salSel").hidden=$("salTodos").hidden=!lider;
+  $("vFin").hidden=true;$("demo").hidden=false;
+  window.scrollTo(0,0);
+}
+function fin(){
+  vista(true);
+  $("vSalida").hidden=true;$("demo").hidden=true;$("vFin").hidden=false;
+  $("finTitulo").textContent=lider?"Todo el equipo ya registró su salida.":"Ya registraste tu salida.";
+  $("finTexto").textContent=(lider?"Que tengan":"Que tengas")+" un buen día. Nos vemos en la siguiente jornada.";
+  const hoy=new Date().toLocaleDateString("es-MX")+",";
+  $("finLista").replaceChildren(...regs.filter(r=>r.salida&&r.salida.startsWith(hoy)&&(lider||r.nombre===yo)).map(r=>{
+    const d=el("div","","card hecho");
+    d.append(el("b",r.nombre),el("small","Salida "+r.salida));return d;
+  }));
+}
+function marcarSalida(lista){
+  if(!lista.length){$("msg").textContent="Selecciona al menos un colaborador.";return}
+  const ahora=new Date().toLocaleString("es-MX");
+  lista.forEach(r=>r.salida=ahora);historial();
+  $("msg").textContent="Salida registrada para: "+lista.map(r=>r.nombre+" (0 horas extras)").join(", ")+". "+(lider?"¡Que tengan":"¡Que tengas")+" un buen día!";
+  if(!misAbiertos().length)fin();
+}
+function historial(){
+  $("abiertos").replaceChildren(...misAbiertos().map(r=>{
+    const d=el("div","","card fila"), info=el("div",""), b=el("button","Registrar salida","btn out");
+    if(lider){const c=el("input","");c.type="checkbox";c.reg=r;c.setAttribute("aria-label",r.nombre);d.append(c)}
+    info.append(el("b",r.nombre),el("div",r.proyecto.split(" - ")[1]),el("small","Entrada "+r.entrada));
+    b.onclick=()=>marcarSalida([r]);
+    d.append(info,b);return d;
+  }));
+  const cerrados=regs.filter(r=>r.salida&&(lider||r.nombre===yo));
+  $("historial").replaceChildren(...(cerrados.length?cerrados.map(r=>{
+    const d=el("div","","reg");
+    d.append(el("b",r.nombre),el("div",r.proyecto+" | "+r.ubic),el("div",r.acts.join(", ")),
+      el("small","Entrada: "+r.entrada+" | Salida: "+r.salida+" | "+r.gps));
+    return d;
+  }):[el("p","Aún no hay salidas registradas.","reg")]));
+}
+$("salSel").onclick=()=>marcarSalida([...$("abiertos").querySelectorAll("input:checked")].map(c=>c.reg));
+$("salTodos").onclick=()=>marcarSalida(misAbiertos());
+function limpiar(){
+  sel=[yo];pos=null;
+  ["buscar","proyecto","ubic"].forEach(id=>$(id).value="");
+  $("proyectos").hidden=true;$("coords").textContent="Ubicación pendiente";$("msg").textContent="";
+  $("acts").replaceChildren();$("add").disabled=false;$("add").textContent="+ Agregar actividad";
+  actividad();colaboradores();
+}
+function ponerPos(texto){pos=texto;$("coords").textContent=texto;validar()}
+$("gps").onclick=()=>{
+  $("coords").textContent="Obteniendo ubicación...";
+  const simulada=()=>ponerPos("25.5611, -103.4983 (ubicación simulada)");
+  if(!navigator.geolocation)return simulada();
+  navigator.geolocation.getCurrentPosition(
+    p=>ponerPos(p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5)),
+    simulada,{timeout:7000});
+};
+$("registrar").onclick=()=>{
+  const abiertos=sel.filter(n=>regs.some(r=>r.nombre===n&&!r.salida));
+  if(abiertos.length){$("msg").textContent="Ya tienen una entrada abierta: "+abiertos.join(", ");return}
+  const entrada=new Date().toLocaleString("es-MX");
+  sel.forEach(nombre=>regs.unshift({nombre,proyecto:$("proyecto").value,ubic:$("ubic").value.trim(),acts:actividades(),gps:pos,entrada}));
+  historial();
+  $("msg").textContent="Bienvenidos, "+sel.join(", ")+". Entrada registrada. ¡Que tengan un buen día!";
+  vista(true);
+};
+$("reset").onclick=()=>{regs=[];historial();$("msg").textContent="";vista(false)};
+$("buscar").oninput=colaboradores;
+$("proyecto").onfocus=proyectos;
+$("proyecto").oninput=()=>{proyectos();validar()};
+$("ubic").oninput=validar;
+$("add").onclick=actividad;
+const nav=document.querySelector("nav");
+$("hamb").onclick=e=>{e.stopPropagation();nav.classList.toggle("abierto")};
+document.querySelector("main").onclick=()=>nav.classList.remove("abierto");
+reloj();setInterval(reloj,1000);
+const ICO={
+ casa:"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z",
+ pin:"M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z",
+ grafica:"M3 3h18v18H3zm4 7v7h2v-7zm4-3v10h2V7zm4 6v4h2v-4z",
+ hoja:"M5 4h4a3 3 0 0 1 6 0h4v18H5zm3 7v2h8v-2zm0 4v2h6v-2z",
+ laptop:"M4 5h16v11H4zm2 2v7h12V7zM1 18h22v2H1z",
+ escudo:"M12 2 4 5v6c0 5 3.500 9 8 11 4.500-2 8-6 8-11V5z",
+ persona:"M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18z",
+ avion:"M2 19h20v2H2zm1-9 2-1 3 2 4-1-5-6 2-1 8 5 4-1c3 0 2 3 0 3L6 14z"};
+const CORREOS={"Jesús Faruk Ceniceros López":"recursos.humanos@customco.com.mx","Jesus Gerardo Esquivel Melo":"jesus.esquivel@customco.com.mx"};
+function menu(n){
+  $("uCorreo").textContent=CORREOS[n]||"";
+  const extra=LIDERES.includes(n)?[["escudo","Permisos de asistencia"],["persona","Asistencia",1],["avion","Vacaciones",1]]
+    :[["grafica","Encuestas",1],["hoja","Mis evaluaciones",1],["laptop","Mi equipo de cómputo",1]];
+  $("menu").innerHTML=[["casa","Inicio"],["pin","Checador externo"],...extra].map(([i,t,mas])=>
+    `<li class="${i==="pin"?"on":""}"><svg viewBox="0 0 24 24"><path d="${ICO[i]}"/></svg>${t}${mas?"<em>+</em>":""}</li>`).join("");
+}
+function sesion(n){
+  yo=n;lider=LIDERES.includes(n);
+  $("nombre").textContent=$("uNombre").textContent=n;
+  menu(n);
+  $("foto").textContent=document.querySelector(".avatar").textContent=n.split(" ").slice(0,2).map(p=>p[0]).join("");
+  limpiar();historial();vista(misAbiertos().length>0);
+  $("login").hidden=true;
+}
+$("usuario").append(...EMP.map(n=>el("option",n)));
+$("entrar").onclick=()=>sesion($("usuario").value);
+$("salir").onclick=()=>{nav.classList.remove("abierto");$("login").hidden=false};
+</script>
+</body>
+</html>
